@@ -4,10 +4,10 @@
   "main": "src/server.ts",
   "license": "MIT",
   "scripts": {
-    "build:start:example": "env-cmd -f ./src/secrets/env/.env.example node ./dist/server.js",
-    "build": "npx tsc -p .",
+    "build:start:example": "node init && env-cmd -f ./src/secrets/env/.env.example node ./dist/server.js",
+    "build": "node init && npx tsc -p .",
     "lint": "eslint .",
-    "start:example": "cross-env ENVIRONMENT=example nodemon --exec ts-node-dev -r tsconfig-paths/register src/server.ts",
+    "start:example": "node init && cross-env ENVIRONMENT=example nodemon --exec ts-node-dev -r tsconfig-paths/register src/server.ts",
     "test": "jest --detectOpenHandles"
   },
   "dependencies": {
@@ -25,6 +25,7 @@
     "moment": "^2.30.1",
     "mongoose": "^6.0.13",
     "node-cron": "^3.0.3",
+    "node-fetch": "^3.3.2",
     "nodemon": "^2.0.15",
     "rrule": "^2.8.1",
     "ts-node": "^10.4.0",
